@@ -143,7 +143,14 @@ class appObjClass(parAppObj):
     print('APIAPP_REFRESH_TOKEN_TIMEOUT:'+str(self.APIAPP_REFRESH_TOKEN_TIMEOUT) + ' seconds')
     print('APIAPP_REFRESH_SESSION_TIMEOUT:'+str(self.APIAPP_REFRESH_SESSION_TIMEOUT) + ' seconds')
 
-    objectStoreConfigJSON = getReadFromEnviromentFn(env, 'APIAPP_OBJECTSTORECONFIG', '{}', None, False, self.vaultClient)()
+    objectStoreConfigJSON = getReadFromEnviromentFn(
+      env,
+      'APIAPP_OBJECTSTORECONFIG',
+      '{}',
+      None,
+      False,
+      self.vaultClient
+    )()
     objectStoreConfigDict = None
     try:
       if objectStoreConfigJSON != '{}':

@@ -82,7 +82,7 @@ class RefreshTokenManager():
     )
     userAuthInfo['refresh'] = {
       'token': token,
-      'TokenExpiry': expiryTime
+      'TokenExpiry': expiryTime #TODO should this be .isoformat?
     }
 
     return userAuthInfo
